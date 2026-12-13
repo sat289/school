@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Swamy High School — Smart Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logos/school-logo.jpg" />
+  <link rel="apple-touch-icon" href="logos/school-logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="offlineBar" class="offline-bar hidden">
+    <span>⚠️ You are offline — showing safe cached interface. Cloud login requires internet.</span>
+  </div>
+  <div id="updateBar" class="update-bar hidden">
+    <span>✨ A new version of the School Portal is ready.</span>
+    <button id="reloadPwaBtn" class="topbar-btn">Update Now</button>
+  </div>
+
+  <header class="inst-header">
+    <div class="inst-header-inner">
+      <img src="logos/school-logo.jpg" alt="School Logo" class="inst-logo" data-inst-logo />
+      <div class="inst-center">
+        <div class="inst-name" data-inst-name>SWAMY HIGH SCHOOL</div>
+        <div class="inst-sub" data-inst-sub>Recognized by State Board • Smart Digital Campus</div>
+        <div class="inst-contact" data-inst-contact>Anjanaya nagar, Kakinada - 533005 | Ph: 9281267188</div>
+      </div>
+      <button id="installPwaBtn" class="btn btn-primary btn-sm hidden" title="Install App">📲 Install</button>
+    </div>
+  </header>
+
+  <div class="campus-banner-wrap">
+    <img src="logos/campus-banner.png" alt="Campus Banner" class="campus-banner" data-inst-banner />
+  </div>
+
+  <div class="marquee-bar">
+    <span class="marquee-text" data-inst-marquee>*** Welcome to Swamy High School Digital Portal! Check Daily Attendance, FA1–SA2 Exam Marks, Homework, Timetable &amp; Notices ***</span>
+  </div>
+
+  <main class="home-main">
+    <div id="authModeBanner" class="setup-alert hidden"></div>
+
+    <div class="login-cards-grid">
+      <!-- 1. TEACHER / STAFF LOGIN (PURPLE) -->
+      <section class="portal-login-card plc-teacher">
+        <div class="plc-head">
+          <span>Teacher / Staff Login</span>
+          <span class="plc-icon">👨‍🏫</span>
+        </div>
+        <form id="teacherLoginForm" class="plc-body">
+          <div class="form-group">
+            <label for="tUser">Teacher Name</label>
+            <input type="text" id="tUser" placeholder="Enter teacher name" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="tPass">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="tPass" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pass-toggle" data-target="tPass" title="Show" aria-label="Toggle password">🫥</button>
+            </div>
+            <div id="tLoginErr" class="field-error hidden"></div>
+          </div>
+          <button type="submit" id="tLoginBtn" class="btn btn-purple btn-block">LOGIN</button>
+        </form>
+      </section>
+
+      <!-- 2. STUDENT LOGIN (ORANGE) -->
+      <section class="portal-login-card plc-student">
+        <div class="plc-head">
+          <span>Student Login</span>
+          <span class="plc-icon">🎓</span>
+        </div>
+        <form id="studentLoginForm" class="plc-body">
+          <div class="form-group">
+            <label for="sClassId">Student Class ID</label>
+            <input type="text" id="sClassId" placeholder="Enter unique Class ID (e.g. CLS10-01)" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="sPass">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="sPass" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pass-toggle" data-target="sPass" title="Show" aria-label="Toggle password">🫥</button>
+            </div>
+            <div id="sLoginErr" class="field-error hidden"></div>
+          </div>
+          <button type="submit" id="sLoginBtn" class="btn btn-orange btn-block">LOGIN</button>
+        </form>
+      </section>
+
+      <!-- 3. PARENT LOGIN (BLUE) -->
+      <section class="portal-login-card plc-parent">
+        <div class="plc-head">
+          <span>Parent Login</span>
+          <span class="plc-icon">👨‍👩‍👧</span>
+        </div>
+        <form id="parentLoginForm" class="plc-body">
+          <div class="form-group">
+            <label for="pClassId">Child's Class ID</label>
+            <input type="text" id="pClassId" placeholder="Enter child Class ID" required />
+          </div>
+          <div class="form-group">
+            <label for="pPhone">Parent Mobile / ID</label>
+            <input type="tel" id="pPhone" placeholder="Registered mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="pPass">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="pPass" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pass-toggle" data-target="pPass" title="Show" aria-label="Toggle password">🫥</button>
+            </div>
+            <div id="pLoginErr" class="field-error hidden"></div>
+          </div>
+          <button type="submit" id="pLoginBtn" class="btn btn-blue btn-block">LOGIN</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-inst-footer>
+    Copyright © All Rights Reserved | Powered by STGames
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="js/index.js"></script>
+</body>
+</html>

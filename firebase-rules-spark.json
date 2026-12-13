@@ -1,0 +1,91 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "_health": {
+      ".read": true,
+      ".write": true
+    },
+    "publicConfig": {
+      ".read": true,
+      ".write": true
+    },
+    "schoolConfig": {
+      ".read": true,
+      ".write": true
+    },
+    "smsConfig": {
+      ".read": true,
+      ".write": true
+    },
+    "portalAccounts": {
+      ".read": true,
+      ".write": true
+    },
+    "classes": {
+      ".read": true,
+      ".write": true
+    },
+    "teachers": {
+      ".read": true,
+      ".write": true,
+      "$teacherId": {
+        ".validate": "newData.hasChildren(['name'])"
+      }
+    },
+    "parents": {
+      ".read": true,
+      ".write": true
+    },
+    "students": {
+      ".read": true,
+      ".write": true,
+      "$studentKey": {
+        ".validate": "newData.hasChildren(['className', 'roll', 'name'])"
+      }
+    },
+    "attendance": {
+      ".read": true,
+      ".write": true,
+      "$attKey": {
+        ".validate": "newData.hasChildren(['date', 'className', 'roll', 'status'])"
+      }
+    },
+    "exams": {
+      ".read": true,
+      ".write": true
+    },
+    "examTables": {
+      ".read": true,
+      ".write": true
+    },
+    "marks": {
+      ".read": true,
+      ".write": true
+    },
+    "homework": {
+      ".read": true,
+      ".write": true
+    },
+    "files": {
+      ".read": true,
+      ".write": true
+    },
+    "timetable": {
+      ".read": true,
+      ".write": true
+    },
+    "notices": {
+      ".read": true,
+      ".write": true
+    },
+    "smsLogs": {
+      ".read": true,
+      ".write": true
+    },
+    "auditLogs": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Swamy High School \u2014 Smart Cloud Portal",
+  "short_name": "School Portal",
+  "description": "Connected Teacher, Student, Parent & Admin School Portal with Attendance and Examination Marks Management",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b14",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "logos/school-logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/school-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "logos/default-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Student Portal",
+      "short_name": "Student",
+      "url": "./student.html"
+    },
+    {
+      "name": "Teacher Portal",
+      "short_name": "Teacher",
+      "url": "./teacher.html"
+    },
+    {
+      "name": "Parent Portal",
+      "short_name": "Parent",
+      "url": "./parent.html"
+    }
+  ]
+}

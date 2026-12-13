@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>STGames Admin Control Panel</title>
+  <link rel="icon" href="logos/school-logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div id="offlineBar" class="offline-bar hidden">
+    <span>⚠️ You are offline — Admin cloud actions require internet.</span>
+  </div>
+
+  <header class="inst-header">
+    <div class="inst-header-inner">
+      <img src="logos/school-logo.jpg" alt="Logo" class="inst-logo" data-inst-logo />
+      <div class="inst-center">
+        <div class="inst-name">STGAMES ADMIN CONTROL PANEL</div>
+        <div class="inst-sub" data-inst-name>SWAMY HIGH SCHOOL</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="adminLoginView" class="home-main" style="max-width:440px;">
+    <section class="portal-login-card plc-teacher">
+      <div class="plc-head">
+        <span>🔐 STGames Admin Login</span>
+        <span class="plc-icon">🛡️</span>
+      </div>
+      <form id="adminLoginForm" class="plc-body">
+        <div class="form-group">
+          <label for="adUser">Admin Username</label>
+          <input type="text" id="adUser" placeholder="Enter admin username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="adPass">Admin Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="adPass" placeholder="Enter admin password" required autocomplete="current-password" />
+            <button type="button" class="pass-toggle" data-target="adPass" title="Show" aria-label="Toggle password">🫥</button>
+          </div>
+          <div id="adLoginErr" class="field-error hidden"></div>
+        </div>
+        <button type="submit" id="adLoginBtn" class="btn btn-purple btn-block">UNLOCK STGAMES ADMIN</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="adminShell" class="hidden" style="flex:1;display:flex;flex-direction:column;">
+    <div class="portal-topbar">
+      <div class="portal-topbar-inner">
+        <div class="topbar-left">
+          <button id="openDrawerBtn" class="topbar-btn hidden">☰ Menu</button>
+          <button id="backHubBtn" class="topbar-btn hidden">← All Options</button>
+          <span id="welcomeAdmin" class="topbar-title-text">🔐 STGames Super Admin</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="connStatusBadge" class="conn-badge demo"><span class="conn-dot"></span>Connecting...</span>
+          <button id="refreshCloudBtn" class="topbar-btn">🔄 Sync</button>
+          <button id="logoutBtn" class="topbar-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="sideDrawer" class="side-drawer">
+      <div class="drawer-head">
+        <span>🔐 STGames Admin</span>
+        <button id="closeDrawerBtn" class="drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div class="drawer-foot">Tip: Swipe from the left edge anytime</div>
+    </aside>
+
+    <main id="workspace" class="workspace-wrap"></main>
+  </div>
+
+  <!-- EDIT STUDENT MODAL -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">Edit / Update Student</div>
+        <button id="closeEditModal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="editStudentForm">
+        <input type="hidden" id="edKey" />
+        <div class="form-grid">
+          <div class="form-group"><label>Unique Class ID</label><input id="edClassId" required /></div>
+          <div class="form-group"><label>Class</label><input id="edClass" required /></div>
+          <div class="form-group"><label>Roll Number</label><input id="edRoll" required /></div>
+          <div class="form-group"><label>Student Name</label><input id="edName" required /></div>
+          <div class="form-group"><label>Parent Name</label><input id="edParent" /></div>
+          <div class="form-group"><label>Parent Mobile (91...)</label><input id="edPhone" required /></div>
+          <div class="form-group"><label>Remarks</label><input id="edRemarks" /></div>
+          <div class="form-group"><label>Update Photo</label><input id="edPhoto" type="file" accept="image/*" /></div>
+        </div>
+        <button type="submit" id="updateStBtn" class="btn btn-primary btn-block">💾 Save Student</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT TEACHER MODAL -->
+  <div id="editTeacherModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">Edit Teacher Account</div>
+        <button id="closeEditTeacherModal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="editTeacherForm">
+        <input type="hidden" id="etId" />
+        <div class="form-grid">
+          <div class="form-group"><label>Teacher Name</label><input id="etName" required /></div>
+          <div class="form-group"><label>Mobile / Contact</label><input id="etPhone" /></div>
+          <div class="form-group"><label>Subjects (comma-separated)</label><input id="etSubjects" placeholder="Maths, Science" /></div>
+          <div class="form-group">
+            <label>Reset Password (leave blank to keep)</label>
+            <div class="pass-wrap">
+              <input id="etPass" type="password" placeholder="Optional new password" />
+              <button type="button" class="pass-toggle" data-target="etPass" title="Show">🫥</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Assigned Classes</label>
+          <div id="etClassesBox" class="check-grid"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">💾 Update Teacher</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GITHUB QUICK CODE EDITOR MODAL -->
+  <div id="ghEditorModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:760px;">
+      <div class="card-header">
+        <div class="card-title" id="ghEdTitle">Edit File</div>
+        <button id="closeGhEditor" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <input type="hidden" id="ghEdPath" />
+      <input type="hidden" id="ghEdSha" />
+      <div class="form-group">
+        <label>File Content</label>
+        <textarea id="ghEdContent" rows="16" style="font-family:monospace;font-size:0.84rem;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Commit Message</label>
+        <input id="ghEdCommit" value="Update file via STGames Admin" />
+      </div>
+      <button id="saveGhEdBtn" class="btn btn-primary btn-block">🚀 Commit &amp; Push to GitHub</button>
+    </div>
+  </div>
+
+  <!-- GENERIC CONFIRM MODAL -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="card-header">
+        <div class="card-title" id="confirmTitle">Confirm Action</div>
+      </div>
+      <p id="confirmMsg" style="margin-bottom:18px;font-size:0.92rem;color:var(--text-secondary);"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="confirmCancelBtn" class="btn btn-ghost">Cancel</button>
+        <button id="confirmOkBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">STGames Admin Panel • Restricted Access</footer>
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

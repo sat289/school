@@ -1,0 +1,100 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "publicConfig": {
+      ".read": true,
+      ".write": "auth != null && auth.token.role === 'admin'"
+    },
+    "schoolConfig": {
+      ".read": true,
+      ".write": "auth != null && auth.token.role === 'admin'"
+    },
+    "authSecrets": {
+      ".read": false,
+      ".write": false
+    },
+    "classes": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.role === 'admin'"
+    },
+    "teachers": {
+      ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+      "$teacherId": {
+        ".write": "auth != null && (auth.token.role === 'admin' || (auth.token.role === 'teacher' && auth.token.teacherId === $teacherId && !newData.child('role').exists()))"
+      }
+    },
+    "parents": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      "$parentId": {
+        ".read": "auth != null && (auth.token.role === 'admin' || (auth.token.role === 'parent' && auth.token.parentId === $parentId))",
+        ".write": "auth != null && auth.token.role === 'admin'"
+      }
+    },
+    "students": {
+      ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+      "$studentKey": {
+        ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher' || (auth.token.role === 'student' && auth.token.studentKey === $studentKey) || (auth.token.role === 'parent' && auth.token.linkedStudentKey === $studentKey))",
+        ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+        ".validate": "newData.hasChildren(['className', 'roll', 'name', 'classId'])"
+      }
+    },
+    "attendance": {
+      ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+      "$attKey": {
+        ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher' || ((auth.token.role === 'student' || auth.token.role === 'parent') && (data.child('studentKey').val() === auth.token.studentKey || data.child('studentKey').val() === auth.token.linkedStudentKey || data.child('roll').val() === 'HOLIDAY')))",
+        ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+        ".validate": "newData.hasChildren(['date', 'className', 'roll', 'status'])"
+      }
+    },
+    "exams": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "examTables": {
+      "$tableKey": {
+        ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+        ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+        "subjects": {
+          ".read": "auth != null"
+        },
+        "scores": {
+          "$studentKey": {
+            ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher' || (auth.token.role === 'student' && auth.token.studentKey === $studentKey && data.parent().parent().child('published').val() === true) || (auth.token.role === 'parent' && auth.token.linkedStudentKey === $studentKey && data.parent().parent().child('published').val() === true))"
+          }
+        }
+      }
+    },
+    "marks": {
+      ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+      "$markId": {
+        ".read": "auth != null && ((auth.token.role === 'student' && data.child('studentKey').val() === auth.token.studentKey) || (auth.token.role === 'parent' && data.child('studentKey').val() === auth.token.linkedStudentKey))",
+        ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+      }
+    },
+    "homework": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "files": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "timetable": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "notices": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "smsLogs": {
+      ".read": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    },
+    "auditLogs": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      ".write": "auth != null && (auth.token.role === 'admin' || auth.token.role === 'teacher')"
+    }
+  }
+}

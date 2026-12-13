@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Teacher Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logos/school-logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="offlineBar" class="offline-bar hidden">
+    <span>⚠️ You are offline — reconnect to sync attendance, marks, or files.</span>
+  </div>
+  <div id="updateBar" class="update-bar hidden">
+    <span>✨ New portal update available.</span>
+    <button id="reloadPwaBtn" class="topbar-btn">Update Now</button>
+  </div>
+
+  <header class="inst-header">
+    <div class="inst-header-inner">
+      <img src="logos/school-logo.jpg" alt="Logo" class="inst-logo" data-inst-logo />
+      <div class="inst-center">
+        <div class="inst-name" data-inst-name>SWAMY HIGH SCHOOL</div>
+        <div class="inst-sub" data-inst-sub></div>
+        <div class="inst-contact" data-inst-contact></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-topbar">
+    <div class="portal-topbar-inner">
+      <div class="topbar-left">
+        <button id="openDrawerBtn" class="topbar-btn hidden">☰ Menu</button>
+        <button id="backHubBtn" class="topbar-btn hidden">← All Options</button>
+        <span id="welcomeTeacher" class="topbar-title-text">Welcome, Teacher</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="connStatusBadge" class="conn-badge demo"><span class="conn-dot"></span>Connecting...</span>
+        <button id="refreshCloudBtn" class="topbar-btn">🔄 Sync</button>
+        <button id="logoutBtn" class="topbar-btn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="sideDrawer" class="side-drawer">
+    <div class="drawer-head">
+      <span>👨‍🏫 Teacher Menu</span>
+      <button id="closeDrawerBtn" class="drawer-close" aria-label="Close">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div class="drawer-foot">Tip: Swipe from the left edge anytime</div>
+  </aside>
+
+  <main id="workspace" class="workspace-wrap">
+    <div class="loading-state"><span class="spinner"></span><span>Loading Teacher Workspace...</span></div>
+  </main>
+
+  <footer class="site-footer" data-inst-footer>Copyright © All Rights Reserved | Powered by STGames</footer>
+
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">Edit / Update Student</div>
+        <button id="closeEditModal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="editStudentForm">
+        <input type="hidden" id="edKey" />
+        <div class="form-grid">
+          <div class="form-group"><label>Unique Class ID</label><input id="edClassId" required /></div>
+          <div class="form-group"><label>Class</label><input id="edClass" required /></div>
+          <div class="form-group"><label>Roll Number</label><input id="edRoll" required /></div>
+          <div class="form-group"><label>Student Name</label><input id="edName" required /></div>
+          <div class="form-group"><label>Parent Name</label><input id="edParent" /></div>
+          <div class="form-group"><label>Parent Mobile (91...)</label><input id="edPhone" required /></div>
+          <div class="form-group"><label>Remarks / Notes</label><input id="edRemarks" /></div>
+          <div class="form-group"><label>Update Photo (Optional)</label><input id="edPhoto" type="file" accept="image/*" /></div>
+        </div>
+        <button type="submit" id="updateStBtn" class="btn btn-primary btn-block">💾 Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="card-header">
+        <div class="card-title" id="confirmTitle">Confirm Action</div>
+      </div>
+      <p id="confirmMsg" style="margin-bottom:18px;font-size:0.92rem;color:var(--text-secondary);"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="confirmCancelBtn" class="btn btn-ghost">Cancel</button>
+        <button id="confirmOkBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title" id="lbTitle">Image</div>
+        <button id="closeLbBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <img id="lbImg" class="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="js/teacher.js"></script>
+</body>
+</html>
