@@ -1,0 +1,13 @@
+{
+  "name": "swamy-school-auth-backend",
+  "version": "1.0.0",
+  "description": "Server-enforced No-Email Firebase Custom Auth & SMS Proxy for Swamy High School Portal",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.5.0",
+    "firebase-functions": "^5.1.1"
+  }
+}
