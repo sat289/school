@@ -1,5 +1,7 @@
 // =========================================================================
-// REAL CLOUD DATABASE CONFIG (Pre-Connected to school-df2e7)
+// CONNECTED SERVERS CONFIG — SWAMY HIGH SCHOOL (school-df2e7)
+// Pre-connected to Firebase Realtime Database + Google Apps Script SMS Server.
+// NEVER hardcode privileged secrets (Traccar Token, GitHub Token, Admin SDK) here.
 // =========================================================================
 export const FIREBASE_DB_URL = "https://school-df2e7-default-rtdb.firebaseio.com";
 
@@ -14,6 +16,16 @@ export const FIREBASE_CONFIG = {
   measurementId: "G-HPSCFYR7BM"
 };
 
+// Pre-connected Google Apps Script Web App URL (Free SMS Server -> Traccar Android)
+export const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztI4wKSuFUQ4yh05BNtqc3sgDPIUAxGOICOy9eKuHhffvx4Oeq6fdkiOkejZBBEhHWIA/exec";
+
+// Optional: Firebase Cloud Functions URL (when deployed on Blaze plan for Custom Auth)
+export const DEFAULT_AUTH_BACKEND_URL = "";
+
 export function isCloudConfigured() {
-  return FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("https://") && !FIREBASE_DB_URL.includes("PASTE_YOUR");
+  return Boolean(
+    FIREBASE_DB_URL &&
+    FIREBASE_DB_URL.startsWith("https://") &&
+    !FIREBASE_DB_URL.includes("PASTE_YOUR")
+  );
 }

@@ -1,5 +1,5 @@
 // =========================================================================
-// Swipe-from-Left Drawer Controller (No Above Menu — All Options First)
+// Swipe-from-Left Drawer Controller (Original Hub-First Navigation Preserved)
 // =========================================================================
 export function initSwipeDrawer({ onOpen, onClose } = {}) {
   const drawer = document.getElementById("sideDrawer");
@@ -22,7 +22,10 @@ export function initSwipeDrawer({ onOpen, onClose } = {}) {
   if (closeBtn) closeBtn.onclick = close;
   if (overlay) overlay.onclick = close;
 
-  // Touch gesture: swipe right from left edge (x <= 42px) to open, swipe left to close
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && drawer?.classList.contains("open")) close();
+  });
+
   let startX = 0;
   let startY = 0;
   document.addEventListener("touchstart", e => {
@@ -35,12 +38,9 @@ export function initSwipeDrawer({ onOpen, onClose } = {}) {
     if (!e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - startX;
     const dy = Math.abs(e.changedTouches[0].clientY - startY);
-    if (dy > 70) return; // ignore vertical scroll
-    if (startX <= 42 && dx > 60) {
-      open();
-    } else if (drawer?.classList.contains("open") && dx < -60) {
-      close();
-    }
+    if (dy > 70) return;
+    if (startX <= 42 && dx > 60) open();
+    else if (drawer?.classList.contains("open") && dx < -60) close();
   }, { passive: true });
 
   return { open, close };

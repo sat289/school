@@ -1,6 +1,6 @@
-// ==========================================================
-// HIGH-SECURITY MODULE: XSS Protection, Rate Limiting, Idle Timeout
-// ==========================================================
+// =========================================================================
+// SECURITY UTILITIES — XSS Sanitization, URL Guard, Rate Limiter, Validators
+// =========================================================================
 export function escapeHTML(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -11,47 +11,55 @@ export function escapeHTML(str = "") {
 }
 
 export function sanitizeUrl(url = "") {
-  const trimmed = String(url).trim();
-  if (!trimmed) return "";
+  const s = String(url).trim();
+  if (!s) return "";
   if (
-    trimmed.startsWith("https://") ||
-    trimmed.startsWith("data:image/") ||
-    trimmed.startsWith("logos/")
+    s.startsWith("https://") ||
+    s.startsWith("data:image/") ||
+    s.startsWith("data:application/pdf") ||
+    s.startsWith("data:text/") ||
+    s.startsWith("logos/")
   ) {
-    return trimmed;
+    return s;
   }
   return "";
 }
 
-// Brute-force login protection (5 failed attempts -> 60s lockout)
+export function safeKey(str = "") {
+  return String(str).trim().replace(/[.#$/[\]\s]+/g, "_");
+}
+
+export async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 60 * 1000;
 
 export function checkRateLimit(key) {
-  const data = JSON.parse(sessionStorage.getItem("rl_" + key) || '{"count":0,"until":0}');
-  if (Date.now() < data.until) {
-    const secs = Math.ceil((data.until - Date.now()) / 1000);
-    return { allowed: false, message: `Too many failed attempts. Try again in ${secs}s.` };
+  const d = JSON.parse(sessionStorage.getItem("rl_" + key) || '{"c":0,"u":0}');
+  if (Date.now() < d.u) {
+    return { ok: false, msg: `Too many failed attempts. Please wait ${Math.ceil((d.u - Date.now()) / 1000)}s.` };
   }
-  return { allowed: true };
+  return { ok: true };
 }
 
-export function recordFailedAttempt(key) {
-  const data = JSON.parse(sessionStorage.getItem("rl_" + key) || '{"count":0,"until":0}');
-  data.count += 1;
-  if (data.count >= MAX_ATTEMPTS) {
-    data.until = Date.now() + LOCKOUT_MS;
-    data.count = 0;
+export function failRateLimit(key) {
+  const d = JSON.parse(sessionStorage.getItem("rl_" + key) || '{"c":0,"u":0}');
+  d.c += 1;
+  if (d.c >= MAX_ATTEMPTS) {
+    d.u = Date.now() + LOCKOUT_MS;
+    d.c = 0;
   }
-  sessionStorage.setItem("rl_" + key, JSON.stringify(data));
+  sessionStorage.setItem("rl_" + key, JSON.stringify(d));
 }
 
 export function clearRateLimit(key) {
   sessionStorage.removeItem("rl_" + key);
 }
 
-// Auto-logout after 20 minutes of inactivity on Teacher/Admin pages
-export function startIdleLogout(onTimeout, minutes = 20) {
+export function startIdleLogout(onTimeout, minutes = 30) {
   let timer;
   const reset = () => {
     clearTimeout(timer);
@@ -61,4 +69,39 @@ export function startIdleLogout(onTimeout, minutes = 20) {
     window.addEventListener(ev, reset, { passive: true })
   );
   reset();
+}
+
+export function generateClassId(className, roll, existingStudents = []) {
+  const clsClean = String(className).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const rollPad = String(roll).trim().padStart(2, "0").replace(/[^A-Z0-9]/g, "");
+  let candidate = `CLS${clsClean}-${rollPad}`;
+  let suffix = 1;
+  const taken = new Set(existingStudents.map(s => String(s.classId || "").toUpperCase()));
+  while (taken.has(candidate.toUpperCase())) {
+    candidate = `CLS${clsClean}-${rollPad}-${suffix++}`;
+  }
+  return candidate;
+}
+
+export function validateStudentUniqueness(students, { classId, className, roll, ignoreKey = null }) {
+  const cid = String(classId || "").trim().toLowerCase();
+  const cls = String(className || "").trim().toLowerCase();
+  const rl = String(roll || "").trim().toLowerCase();
+  if (!cid) return "Class ID is required.";
+  if (!cls) return "Class is required.";
+  if (!rl) return "Roll Number is required.";
+
+  for (const s of students) {
+    if (ignoreKey && s._key === ignoreKey) continue;
+    if (String(s.classId || "").trim().toLowerCase() === cid) {
+      return `Duplicate Class ID "${classId}" already assigned to ${s.name}.`;
+    }
+    if (
+      String(s.className || "").trim().toLowerCase() === cls &&
+      String(s.roll || "").trim().toLowerCase() === rl
+    ) {
+      return `Roll Number ${roll} already exists in Class ${className} (${s.name}).`;
+    }
+  }
+  return null;
 }
